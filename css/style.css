@@ -30,6 +30,10 @@ body {
   line-height: 1.5;
 }
 
+.hidden {
+  display: none !important;
+}
+
 .top-bar {
   display: flex;
   flex-wrap: wrap;
@@ -64,10 +68,13 @@ body {
 
 .hud {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
 }
 
-.hud-pill {
+.hud-pill,
+.hud-btn {
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--gold-rich);
@@ -77,11 +84,103 @@ body {
   font-weight: 600;
 }
 
+.hud-btn {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(212, 164, 72, 0.3);
+}
+
+/* Phase 3: Home Screen */
+.home-screen {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.home-card {
+  width: min(100%, 560px);
+  padding: 2.25rem 2rem;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 164, 72, 0.55);
+  background: rgba(12, 40, 66, 0.86);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.home-compass-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.home-compass {
+  width: 150px;
+  height: 150px;
+  margin: 0;
+}
+
+.home-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: var(--teal-bright);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.home-title {
+  font-size: 2.1rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-light);
+  margin-bottom: 0.65rem;
+}
+
+.home-tagline {
+  color: var(--cream);
+  font-size: 0.98rem;
+  margin-bottom: 1.5rem;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.btn-lg {
+  padding: 0.75rem 1.85rem;
+  font-size: 1.05rem;
+}
+
+@keyframes compass-sway {
+  0% { transform: rotate(-18deg); }
+  50% { transform: rotate(28deg); }
+  100% { transform: rotate(-18deg); }
+}
+
+.animated-needle {
+  animation: compass-sway 5s ease-in-out infinite;
+}
+
+.animations-paused .animated-needle {
+  animation: none;
+}
+
+/* Game Deck */
 .deck {
   flex: 1;
   width: min(100%, 1120px);
   margin: 0 auto;
-  padding: 1.75rem 1.25rem;
+  padding: 1.5rem 1.25rem;
+}
+
+.deck-toolbar {
+  margin-bottom: 1rem;
 }
 
 .nautical-grid {
@@ -175,21 +274,9 @@ body {
   border-radius: 4px;
 }
 
-.start-port {
-  bottom: 12px;
-  left: 12px;
-}
-
-.mid-reef {
-  top: 52%;
-  left: 42%;
-}
-
-.end-port {
-  top: 14px;
-  right: 12px;
-  color: var(--gold-light);
-}
+.start-port { bottom: 12px; left: 12px; }
+.mid-reef { top: 52%; left: 42%; }
+.end-port { top: 14px; right: 12px; color: var(--gold-light); }
 
 .chart-coords {
   display: flex;
@@ -263,13 +350,13 @@ body {
 }
 
 .needle-north {
-  top: 26px;
-  border-bottom: 64px solid var(--gold-light);
+  top: 22px;
+  border-bottom: 56px solid var(--gold-light);
 }
 
 .needle-south {
-  bottom: 26px;
-  border-top: 64px solid var(--teal-bright);
+  bottom: 22px;
+  border-top: 56px solid var(--teal-bright);
 }
 
 .needle-cap {
@@ -325,7 +412,6 @@ body {
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
 }
 
-/* Abacus Instructions */
 .instruction-list {
   padding-left: 1.25rem;
   display: grid;
@@ -336,6 +422,56 @@ body {
 
 .instruction-list strong {
   color: var(--gold-light);
+}
+
+/* Modals */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(4, 14, 26, 0.75);
+  z-index: 50;
+}
+
+.modal-card {
+  width: min(100%, 480px);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gold-rich);
+  background: var(--navy-mid);
+  box-shadow: var(--shadow-card);
+}
+
+.modal-close {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: var(--cream);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.modal-footer {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settings-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(7, 27, 46, 0.6);
+  border: 1px solid rgba(23, 133, 150, 0.4);
 }
 
 .footer {

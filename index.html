@@ -22,10 +22,58 @@
     <div class="hud">
       <span class="hud-pill" id="level-indicator">Level 1 / 5</span>
       <span class="hud-pill" id="challenge-indicator">Challenge 1 / 10</span>
+      <button type="button" id="sound-toggle-btn" class="hud-btn" aria-pressed="true">
+        🔊 Sound: ON
+      </button>
     </div>
   </header>
 
-  <main class="deck">
+  <!-- Phase 3: Home Screen -->
+  <section id="home-screen" class="home-screen" aria-labelledby="home-title">
+    <div class="home-card">
+      <div class="home-compass-wrap" aria-hidden="true">
+        <div class="compass-rose home-compass">
+          <span class="cardinal north">N</span>
+          <span class="cardinal east">E</span>
+          <span class="cardinal south">S</span>
+          <span class="cardinal west">W</span>
+          <div class="compass-ring"></div>
+          <div class="compass-needle animated-needle">
+            <span class="needle-north"></span>
+            <span class="needle-south"></span>
+            <span class="needle-cap"></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="home-kicker">Nautical Math &amp; Navigation</p>
+      <h2 id="home-title" class="home-title">COMPASS ABACUS</h2>
+      <p class="home-tagline">
+        Chart your course across 5 oceans, master the abacus beads, and conquer all 10 challenges.
+      </p>
+
+      <div class="home-actions">
+        <button type="button" id="home-play-btn" class="btn-primary btn-lg">
+          ▶ Play
+        </button>
+        <button type="button" id="home-instructions-btn" class="btn-secondary">
+          📜 Instructions
+        </button>
+        <button type="button" id="home-settings-btn" class="btn-secondary">
+          ⚙ Settings
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game Command Deck -->
+  <main id="game-deck" class="deck hidden">
+    <div class="deck-toolbar">
+      <button type="button" id="back-home-btn" class="btn-secondary">
+        &larr; Home
+      </button>
+    </div>
+
     <section class="nautical-grid" aria-label="Nautical Command Deck">
       <!-- Ocean Map & Navigation Chart -->
       <article class="chart-panel">
@@ -56,7 +104,7 @@
         <div class="chart-coords">
           <span><strong>Lat:</strong> 14&deg; 32&prime; N</span>
           <span><strong>Lon:</strong> 61&deg; 05&prime; W</span>
-          <span><strong>Bearing:</strong> <span id="bearing-readout">045&deg; NE</span></span>
+          <span><strong>Bearing:</strong> <span id="bearing-readout">045&deg;</span></span>
         </div>
       </article>
 
@@ -122,8 +170,50 @@
     </section>
   </main>
 
+  <!-- Instructions Modal -->
+  <div id="instructions-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-inst-title">
+    <div class="modal-card">
+      <div class="panel-header">
+        <h2 id="modal-inst-title">How to Play Compass Abacus</h2>
+        <button type="button" class="modal-close" data-close-modal="instructions-modal" aria-label="Close instructions">&times;</button>
+      </div>
+      <ol class="instruction-list">
+        <li><strong>Goal:</strong> Navigate 5 ocean levels by solving 2 abacus challenges per level (10 total).</li>
+        <li><strong>Upper Beads (Heaven):</strong> Worth <strong>5</strong> each when pushed toward the center beam.</li>
+        <li><strong>Lower Beads (Earth):</strong> Worth <strong>1</strong> each when pushed toward the center beam.</li>
+        <li><strong>Compass &amp; Chart:</strong> Align your compass bearing with the navigation chart to advance.</li>
+      </ol>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" data-close-modal="instructions-modal">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-set-title">
+    <div class="modal-card">
+      <div class="panel-header">
+        <h2 id="modal-set-title">Voyage Settings</h2>
+        <button type="button" class="modal-close" data-close-modal="settings-modal" aria-label="Close settings">&times;</button>
+      </div>
+      <div class="settings-list">
+        <label class="setting-row">
+          <span>Sound Effects</span>
+          <input type="checkbox" id="setting-sound-checkbox" checked />
+        </label>
+        <label class="setting-row">
+          <span>Compass Animation</span>
+          <input type="checkbox" id="setting-anim-checkbox" checked />
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" data-close-modal="settings-modal">Save &amp; Close</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer">
-    <small>Compass Abacus &mdash; Phase 2: Nautical Game Design</small>
+    <small>Compass Abacus &mdash; Phase 3: Home Screen</small>
   </footer>
 </body>
 </html>
