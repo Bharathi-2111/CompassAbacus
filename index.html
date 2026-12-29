@@ -11,6 +11,7 @@
   <script defer src="js/abacus.js"></script>
   <script defer src="js/mathEngine.js"></script>
   <script defer src="js/timerScore.js"></script>
+  <script defer src="js/pressureGauge.js"></script>
   <script defer src="js/main.js"></script>
 </head>
 <body>
@@ -231,6 +232,15 @@
               <span>Target: <strong id="math-prompt">2 + 5 = ?</strong></span>
             </div>
             <span id="math-feedback" class="math-feedback">Slide beads to match the answer</span>
+          </div>
+          <div id="pressure-card" class="pressure-gauge-card" aria-live="polite">
+            <div class="pressure-header">
+              <span><strong>Hull Pressure Gauge</strong></span>
+              <span id="pressure-label">15% — SAFE</span>
+            </div>
+            <div class="pressure-track">
+              <div id="pressure-fill" class="pressure-fill zone-safe" style="width: 15%"></div>
+            </div>
           </div>
           <div id="abacus-board" class="abacus-board" aria-label="Interactive 4-column nautical abacus"></div>
           <div class="actions">

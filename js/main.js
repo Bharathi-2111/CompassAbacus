@@ -11,6 +11,7 @@
   const abacusModule = window.CompassAbacus;
   const mathEngine = window.CompassMathEngine;
   const timerScore = window.CompassTimerScore;
+  const pressureGauge = window.CompassPressureGauge;
   let currentBearing = 45;
   let currentLevel = 1;
   let currentChallengeIndex = 0;
@@ -89,6 +90,11 @@
     const challengeTitleEl = document.getElementById("challenge-title");
     const challengeInstEl = document.getElementById("challenge-instruction");
     const nextChallengeBtn = document.getElementById("next-challenge-btn");
+    const pressureFillEl = document.getElementById("pressure-fill");
+    const pressureLabelEl = document.getElementById("pressure-label");
+    const pressureCardEl = document.getElementById("pressure-card");
+
+    pressureGauge.render(pressureFillEl, pressureLabelEl, pressureCardEl);
 
     function updateScoreDisplay() {
       scoreIndicator.textContent = `⭐ Score: ${timerScore.getScore()}`;
@@ -114,6 +120,7 @@
         () => {
           timerScore.applyPenalty(25);
           updateScoreDisplay();
+          pressureGauge.adjust(35, pressureFillEl, pressureLabelEl, pressureCardEl);
           mathFeedbackEl.textContent = "⏳ Time expired! (-25 pts). Click Reset to Start to retry.";
           mathFeedbackEl.classList.remove("correct");
           playClickTone(300);
@@ -127,6 +134,7 @@
         timerScore.stop();
         const { timeBonus } = timerScore.addScore(100);
         updateScoreDisplay();
+        pressureGauge.adjust(-20, pressureFillEl, pressureLabelEl, pressureCardEl);
         mathFeedbackEl.textContent = `✅ Correct! +100 pts (+${timeBonus} time bonus)`;
         mathFeedbackEl.classList.add("correct");
         nextChallengeBtn.classList.remove("hidden");
@@ -147,6 +155,7 @@
     document.getElementById("abacus-hint-btn").addEventListener("click", () => {
       timerScore.applyPenalty(10);
       updateScoreDisplay();
+      pressureGauge.adjust(15, pressureFillEl, pressureLabelEl, pressureCardEl);
       const tip =
         activeChallenge.hint ||
         `Target is ${activeChallenge.expected}. Adjust the 1000s, 100s, 10s, and 1s columns to match.`;
@@ -156,6 +165,7 @@
     });
 
     document.getElementById("abacus-reset-btn").addEventListener("click", () => {
+      pressureGauge.adjust(20, pressureFillEl, pressureLabelEl, pressureCardEl);
       loadChallenge(currentLevel, currentChallengeIndex);
       playClickTone(420);
     });

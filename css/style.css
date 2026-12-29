@@ -623,6 +623,49 @@ body {
   color: #6ee7b7;
 }
 
+/* Pressure Gauge */
+.pressure-gauge-card {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  background: rgba(7, 27, 46, 0.75);
+  border: 1px solid rgba(23, 133, 150, 0.45);
+}
+
+.pressure-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 0.45rem;
+}
+
+.pressure-track {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.pressure-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.zone-safe { background: linear-gradient(90deg, #0e5a6d, #2dd4bf); }
+.zone-warning { background: linear-gradient(90deg, #d4a448, #fbbf24); }
+.zone-danger { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+@keyframes danger-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(248, 113, 113, 0); }
+  50% { box-shadow: 0 0 16px rgba(248, 113, 113, 0.65); }
+}
+
+.pressure-danger-pulse {
+  border-color: #f87171;
+  animation: danger-pulse 1.1s ease-in-out infinite;
+}
+
 .abacus-board {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
