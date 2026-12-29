@@ -115,6 +115,15 @@
       }
     });
 
+    document.getElementById("abacus-hint-btn").addEventListener("click", () => {
+      const tip =
+        activeChallenge.hint ||
+        `Target is ${activeChallenge.expected}. Adjust the 1000s, 100s, 10s, and 1s columns to match.`;
+      mathFeedbackEl.textContent = `💡 Hint: ${tip}`;
+      mathFeedbackEl.classList.remove("correct");
+      playClickTone(600);
+    });
+
     document.getElementById("abacus-reset-btn").addEventListener("click", () => {
       abacus.setValue(activeChallenge.startingValue);
       playClickTone(420);
@@ -132,6 +141,15 @@
     });
 
     loadChallenge(1, 0);
+
+    document.getElementById("abacus-hint-btn").addEventListener("click", () => {
+      const tip =
+        activeChallenge.hint ||
+        `Target is ${activeChallenge.expected}. Adjust the 1000s, 100s, 10s, and 1s columns to match.`;
+      mathFeedbackEl.textContent = `💡 Hint: ${tip}`;
+      mathFeedbackEl.classList.remove("correct");
+      playClickTone(600);
+    });
 
     document.getElementById("abacus-reset-btn").addEventListener("click", () => {
       abacus.reset();
