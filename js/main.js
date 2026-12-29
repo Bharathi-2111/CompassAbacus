@@ -10,6 +10,7 @@
   const levels = window.CompassLevels;
   const abacusModule = window.CompassAbacus;
   const mathEngine = window.CompassMathEngine;
+  const timerScore = window.CompassTimerScore;
   let currentBearing = 45;
   let currentLevel = 1;
   let currentChallengeIndex = 0;
@@ -59,6 +60,8 @@
   function init() {
     const levelIndicator = document.getElementById("level-indicator");
     const challengeIndicator = document.getElementById("challenge-indicator");
+    const timerIndicator = document.getElementById("timer-indicator");
+    const scoreIndicator = document.getElementById("score-indicator");
     const soundToggleBtn = document.getElementById("sound-toggle-btn");
     const soundCheckbox = document.getElementById("setting-sound-checkbox");
     const animCheckbox = document.getElementById("setting-anim-checkbox");
@@ -87,6 +90,10 @@
     const challengeInstEl = document.getElementById("challenge-instruction");
     const nextChallengeBtn = document.getElementById("next-challenge-btn");
 
+    function updateScoreDisplay() {
+      scoreIndicator.textContent = `⭐ Score: ${timerScore.getScore()}`;
+    }
+
     function loadChallenge(levelId, challengeIdx) {
       currentChallengeIndex = challengeIdx;
       activeChallenge = mathEngine.getChallenge(levelId, challengeIdx);
@@ -98,12 +105,29 @@
       mathFeedbackEl.classList.remove("correct");
       nextChallengeBtn.classList.add("hidden");
       abacus.setValue(activeChallenge.startingValue);
+
+      timerScore.start(
+        60,
+        (sec) => {
+          timerIndicator.textContent = `⏱ ${sec}s`;
+        },
+        () => {
+          timerScore.applyPenalty(25);
+          updateScoreDisplay();
+          mathFeedbackEl.textContent = "⏳ Time expired! (-25 pts). Click Reset to Start to retry.";
+          mathFeedbackEl.classList.remove("correct");
+          playClickTone(300);
+        }
+      );
     }
 
     const abacus = abacusModule.create(abacusBoardEl, abacusTotalEl, (val) => {
       const result = mathEngine.validate(val, activeChallenge.expected);
       if (result.isCorrect) {
-        mathFeedbackEl.textContent = `✅ Correct! ${activeChallenge.prompt} = ${result.expectedValue}`;
+        timerScore.stop();
+        const { timeBonus } = timerScore.addScore(100);
+        updateScoreDisplay();
+        mathFeedbackEl.textContent = `✅ Correct! +100 pts (+${timeBonus} time bonus)`;
         mathFeedbackEl.classList.add("correct");
         nextChallengeBtn.classList.remove("hidden");
         if (typeof activeChallenge.targetBearing === "number") {
@@ -121,16 +145,18 @@
     });
 
     document.getElementById("abacus-hint-btn").addEventListener("click", () => {
+      timerScore.applyPenalty(10);
+      updateScoreDisplay();
       const tip =
         activeChallenge.hint ||
         `Target is ${activeChallenge.expected}. Adjust the 1000s, 100s, 10s, and 1s columns to match.`;
-      mathFeedbackEl.textContent = `💡 Hint: ${tip}`;
+      mathFeedbackEl.textContent = `💡 Hint (-10 pts): ${tip}`;
       mathFeedbackEl.classList.remove("correct");
       playClickTone(600);
     });
 
     document.getElementById("abacus-reset-btn").addEventListener("click", () => {
-      abacus.setValue(activeChallenge.startingValue);
+      loadChallenge(currentLevel, currentChallengeIndex);
       playClickTone(420);
     });
 
@@ -205,16 +231,19 @@
 
     // Pause & Victory screens
     document.getElementById("pause-btn").addEventListener("click", () => {
+      timerScore.pause();
       playClickTone(480);
       nav.goTo("screen-pause");
     });
 
     document.getElementById("resume-btn").addEventListener("click", () => {
+      timerScore.resume();
       playClickTone(620);
       nav.goBack();
     });
 
     document.getElementById("pause-levels-btn").addEventListener("click", () => {
+      timerScore.stop();
       playClickTone(500);
       nav.goTo("screen-levels");
     });
