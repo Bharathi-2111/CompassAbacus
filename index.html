@@ -9,6 +9,7 @@
   <script defer src="js/navigation.js"></script>
   <script defer src="js/levels.js"></script>
   <script defer src="js/abacus.js"></script>
+  <script defer src="js/mathEngine.js"></script>
   <script defer src="js/main.js"></script>
 </head>
 <body>
@@ -219,6 +220,10 @@
           <div class="panel-header">
             <h2>Nautical Compass Abacus</h2>
             <span class="badge-gold">Value: <strong id="abacus-total">0</strong></span>
+          </div>
+          <div class="math-challenge-bar" aria-live="polite">
+            <span>Course Calculation: <strong id="math-prompt">4 + 3 = ?</strong></span>
+            <span id="math-feedback" class="math-feedback">Slide beads to match the answer</span>
           </div>
           <div id="abacus-board" class="abacus-board" aria-label="Interactive 4-column nautical abacus"></div>
           <div class="actions">

@@ -9,8 +9,11 @@
   const nav = window.CompassNavigation;
   const levels = window.CompassLevels;
   const abacusModule = window.CompassAbacus;
+  const mathEngine = window.CompassMathEngine;
   let currentBearing = 45;
   let currentLevel = 1;
+  let currentChallengeIndex = 0;
+  let activeChallenge = mathEngine.getChallenge(1, 0);
   let soundEnabled = true;
 
   function playClickTone(freq) {
@@ -68,6 +71,8 @@
     function refreshLevelGrid() {
       levels.renderGrid(levelGridEl, (lvl) => {
         updateHud(levelIndicator, challengeIndicator, lvl.id);
+        abacus.reset();
+        loadChallenge(lvl.id, 0);
         statusMessage.textContent = `Level ${lvl.id} (${lvl.name}) charted. Align your compass and set sail!`;
         playClickTone(660);
         nav.goTo("screen-gameplay");
@@ -76,9 +81,31 @@
 
     const abacusBoardEl = document.getElementById("abacus-board");
     const abacusTotalEl = document.getElementById("abacus-total");
-    const abacus = abacusModule.create(abacusBoardEl, abacusTotalEl, () => {
-      playClickTone(560);
+    const mathPromptEl = document.getElementById("math-prompt");
+    const mathFeedbackEl = document.getElementById("math-feedback");
+
+    function loadChallenge(levelId, challengeIdx) {
+      currentChallengeIndex = challengeIdx;
+      activeChallenge = mathEngine.getChallenge(levelId, challengeIdx);
+      mathPromptEl.textContent = `${activeChallenge.prompt} = ?`;
+      mathFeedbackEl.textContent = "Slide beads to match the answer";
+      mathFeedbackEl.classList.remove("correct");
+    }
+
+    const abacus = abacusModule.create(abacusBoardEl, abacusTotalEl, (val) => {
+      const result = mathEngine.validate(val, activeChallenge.expected);
+      if (result.isCorrect) {
+        mathFeedbackEl.textContent = `✅ Correct! ${activeChallenge.prompt} = ${result.expectedValue}`;
+        mathFeedbackEl.classList.add("correct");
+        playClickTone(740);
+      } else {
+        mathFeedbackEl.textContent = `Current: ${result.abacusValue} — keep sliding!`;
+        mathFeedbackEl.classList.remove("correct");
+        playClickTone(520);
+      }
     });
+
+    loadChallenge(1, 0);
 
     document.getElementById("abacus-reset-btn").addEventListener("click", () => {
       abacus.reset();
