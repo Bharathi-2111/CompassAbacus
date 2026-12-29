@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compass Abacus — Nautical Adventure</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/config.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="ocean-backdrop" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <span class="compass-icon" aria-hidden="true">🧭</span>
+      <div>
+        <h1>Compass Abacus</h1>
+        <p class="subtitle">Nautical Adventure &bull; 5 Levels &bull; 10 Challenges</p>
+      </div>
+    </div>
+    <div class="hud">
+      <span class="hud-pill" id="level-indicator">Level 1 / 5</span>
+      <span class="hud-pill" id="challenge-indicator">Challenge 1 / 10</span>
+    </div>
+  </header>
+
+  <main class="deck">
+    <section class="cardigan-panel" aria-labelledby="welcome-heading">
+      <h2 id="welcome-heading">Chart Your Course, Navigator</h2>
+      <p id="status-message">
+        Project foundation initialized. Ready to set sail across 5 nautical levels.
+      </p>
+      <div class="actions">
+        <button type="button" id="start-voyage-btn" class="btn-primary">
+          Set Sail
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Compass Abacus &mdash; Phase 1: Project Foundation</small>
+  </footer>
+</body>
+</html>
