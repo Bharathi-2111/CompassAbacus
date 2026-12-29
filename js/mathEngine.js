@@ -39,6 +39,7 @@ window.CompassMathEngine = (function () {
         title: "Teal Current",
         difficulty: "Breezy",
         instruction: "Your log reads 12 leagues. Add 15 leagues to reach Teal Shoals.",
+        hint: "Add 1 Earth bead in 10s (+10) and 1 Heaven bead in 1s (+5) to reach 27.",
         startingValue: 12,
         op: "+",
         operand: 15,
@@ -47,14 +48,15 @@ window.CompassMathEngine = (function () {
       },
       {
         id: 4,
-        title: "Shoal Drift",
-        difficulty: "Breezy",
-        instruction: "Start at 28° bearing and subtract 13° to avoid the sandbar.",
-        startingValue: 28,
-        op: "-",
-        operand: 13,
-        prompt: "28 - 13",
-        expected: 15
+        title: "Shoal Surge",
+        difficulty: "Breezy+",
+        instruction: "Start at 34 knots and add 25 knots to ride the ocean current.",
+        hint: "In 10s, activate Heaven (5) and clear 3 Earths? Wait: 3+2=5, so set 10s to Heaven (5) and Earth (0). In 1s, activate Heaven (5) for 4+5=9!",
+        startingValue: 34,
+        op: "+",
+        operand: 25,
+        prompt: "34 + 25",
+        expected: 59
       }
     ],
     3: [
