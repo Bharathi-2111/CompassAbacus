@@ -169,10 +169,36 @@ body {
   transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
 
-.level-card:hover {
+.level-card:hover:not(:disabled) {
   transform: translateY(-3px);
   border-color: var(--gold-light);
   background: rgba(14, 90, 109, 0.55);
+}
+
+.level-card.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: rgba(245, 235, 214, 0.2);
+}
+
+.level-card.completed {
+  border-color: var(--teal-bright);
+  background: rgba(14, 90, 109, 0.35);
+}
+
+.difficulty-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(212, 164, 72, 0.2);
+  color: var(--gold-light);
+}
+
+.level-stars {
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+  font-size: 0.95rem;
 }
 
 .level-num {

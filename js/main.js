@@ -7,6 +7,7 @@
 
   const config = window.CompassAbacusConfig;
   const nav = window.CompassNavigation;
+  const levels = window.CompassLevels;
   let currentBearing = 45;
   let currentLevel = 1;
   let soundEnabled = true;
@@ -61,8 +62,20 @@
     const bearingEl = document.getElementById("bearing-readout");
     const statusMessage = document.getElementById("status-message");
 
+    const levelGridEl = document.getElementById("level-grid");
+
+    function refreshLevelGrid() {
+      levels.renderGrid(levelGridEl, (lvl) => {
+        updateHud(levelIndicator, challengeIndicator, lvl.id);
+        statusMessage.textContent = `Level ${lvl.id} (${lvl.name}) charted. Align your compass and set sail!`;
+        playClickTone(660);
+        nav.goTo("screen-gameplay");
+      });
+    }
+
     updateHud(levelIndicator, challengeIndicator, 1);
     updateCompass(needleEl, bearingEl, currentBearing);
+    refreshLevelGrid();
 
     // Home screen buttons
     document.getElementById("home-play-btn").addEventListener("click", () => {
@@ -100,16 +113,7 @@
       });
     });
 
-    // Level selection cards
-    document.querySelectorAll(".level-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        const level = Number(card.getAttribute("data-level")) || 1;
-        updateHud(levelIndicator, challengeIndicator, level);
-        statusMessage.textContent = `Level ${level} charted. Align your compass and set sail!`;
-        playClickTone(660);
-        nav.goTo("screen-gameplay");
-      });
-    });
+    // Level selection cards are rendered and wired by refreshLevelGrid()
 
     // Pause & Victory screens
     document.getElementById("pause-btn").addEventListener("click", () => {
@@ -128,6 +132,8 @@
     });
 
     document.getElementById("demo-victory-btn").addEventListener("click", () => {
+      levels.completeLevel(currentLevel, 3);
+      refreshLevelGrid();
       playClickTone(760);
       nav.goTo("screen-victory");
     });
