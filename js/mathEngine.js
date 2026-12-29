@@ -118,23 +118,27 @@ window.CompassMathEngine = (function () {
         id: 9,
         title: "Crown Approach",
         difficulty: "Master",
-        instruction: "Begin at 1,240 paces and add 355 paces toward Crown Island.",
+        instruction: "Begin at 1,240 paces, add 355 paces, then subtract 180 paces for reef clearance.",
+        hint: "1240 + 355 = 1595, then 1595 - 180 = 1415. Set 1000s=1, 100s=4, 10s=1, 1s=5 (Heaven).",
         startingValue: 1240,
-        op: "+",
-        operand: 355,
-        prompt: "1240 + 355",
-        expected: 1595
+        op: "+/-",
+        operand: "355 - 180",
+        prompt: "1240 + 355 - 180",
+        expected: 1415,
+        targetBearing: 45
       },
       {
         id: 10,
-        title: "Final Harbor",
-        difficulty: "Master",
-        instruction: "Start at 2,485 fathoms and subtract 1,130 fathoms to drop anchor!",
+        title: "Final Harbor — Master Navigator",
+        difficulty: "Master+",
+        instruction: "Start at 2,485 fathoms, subtract 1,130 fathoms, then add 270 fathoms to dock at Crown Island!",
+        hint: "2485 - 1130 = 1355, then 1355 + 270 = 1625. Set 1000s=1, 100s=6, 10s=2, 1s=5.",
         startingValue: 2485,
-        op: "-",
-        operand: 1130,
-        prompt: "2485 - 1130",
-        expected: 1355
+        op: "-/+",
+        operand: "1130 + 270",
+        prompt: "2485 - 1130 + 270",
+        expected: 1625,
+        targetBearing: 0
       }
     ]
   };
