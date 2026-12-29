@@ -8,6 +8,6 @@ window.CompassAbacusConfig = Object.freeze({
   totalLevels: 5,
   challengesPerLevel: 2,
   totalChallenges: 10,
-  currentPhase: 1,
+  currentPhase: 20,
   totalPhases: 20
 });
