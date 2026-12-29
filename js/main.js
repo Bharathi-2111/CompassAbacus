@@ -1,12 +1,14 @@
 /**
  * Compass Abacus — Main Entry Point
- * Manages Home Screen navigation, modals, sound controls, and compass interactions.
+ * Wires screen navigation, level selection, modals, sound controls, and compass actions.
  */
 (function () {
   "use strict";
 
   const config = window.CompassAbacusConfig;
+  const nav = window.CompassNavigation;
   let currentBearing = 45;
+  let currentLevel = 1;
   let soundEnabled = true;
 
   function playClickTone(freq) {
@@ -42,63 +44,114 @@
     if (checkbox) checkbox.checked = enabled;
   }
 
-  function init() {
-    const homeScreen = document.getElementById("home-screen");
-    const gameDeck = document.getElementById("game-deck");
-    const homePlayBtn = document.getElementById("home-play-btn");
-    const homeInstBtn = document.getElementById("home-instructions-btn");
-    const homeSetBtn = document.getElementById("home-settings-btn");
-    const backHomeBtn = document.getElementById("back-home-btn");
+  function updateHud(levelIndicator, challengeIndicator, level) {
+    currentLevel = level;
+    const firstChallenge = (level - 1) * config.challengesPerLevel + 1;
+    levelIndicator.textContent = `Level ${level} / ${config.totalLevels}`;
+    challengeIndicator.textContent = `Challenge ${firstChallenge} / ${config.totalChallenges}`;
+  }
 
+  function init() {
+    const levelIndicator = document.getElementById("level-indicator");
+    const challengeIndicator = document.getElementById("challenge-indicator");
     const soundToggleBtn = document.getElementById("sound-toggle-btn");
     const soundCheckbox = document.getElementById("setting-sound-checkbox");
     const animCheckbox = document.getElementById("setting-anim-checkbox");
-
-    const startBtn = document.getElementById("start-voyage-btn");
-    const rotateBtn = document.getElementById("rotate-compass-btn");
-    const statusMessage = document.getElementById("status-message");
-    const levelIndicator = document.getElementById("level-indicator");
-    const challengeIndicator = document.getElementById("challenge-indicator");
     const needleEl = document.getElementById("compass-needle");
     const bearingEl = document.getElementById("bearing-readout");
+    const statusMessage = document.getElementById("status-message");
 
-    levelIndicator.textContent = `Level 1 / ${config.totalLevels}`;
-    challengeIndicator.textContent = `Challenge 1 / ${config.totalChallenges}`;
+    updateHud(levelIndicator, challengeIndicator, 1);
     updateCompass(needleEl, bearingEl, currentBearing);
 
-    // Home Screen -> Game Deck
-    homePlayBtn.addEventListener("click", () => {
+    // Home screen buttons
+    document.getElementById("home-play-btn").addEventListener("click", () => {
       playClickTone(640);
-      homeScreen.classList.add("hidden");
-      gameDeck.classList.remove("hidden");
+      nav.goTo("screen-levels");
     });
 
-    backHomeBtn.addEventListener("click", () => {
-      playClickTone(440);
-      gameDeck.classList.add("hidden");
-      homeScreen.classList.remove("hidden");
-    });
-
-    // Modals
-    homeInstBtn.addEventListener("click", () => {
+    document.getElementById("home-instructions-btn").addEventListener("click", () => {
       playClickTone(520);
-      document.getElementById("instructions-modal").classList.remove("hidden");
+      nav.goTo("screen-instructions");
     });
 
-    homeSetBtn.addEventListener("click", () => {
+    document.getElementById("home-settings-btn").addEventListener("click", () => {
       playClickTone(520);
       document.getElementById("settings-modal").classList.remove("hidden");
     });
 
-    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+    document.getElementById("inst-to-levels-btn").addEventListener("click", () => {
+      playClickTone(600);
+      nav.goTo("screen-levels");
+    });
+
+    // Global Back & Home buttons
+    document.querySelectorAll("[data-nav-back]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        playClickTone(400);
-        const targetId = btn.getAttribute("data-close-modal");
-        document.getElementById(targetId).classList.add("hidden");
+        playClickTone(440);
+        nav.goBack();
       });
     });
 
-    // Sound & Animation Controls
+    document.querySelectorAll("[data-nav-home]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playClickTone(420);
+        nav.goHome();
+      });
+    });
+
+    // Level selection cards
+    document.querySelectorAll(".level-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const level = Number(card.getAttribute("data-level")) || 1;
+        updateHud(levelIndicator, challengeIndicator, level);
+        statusMessage.textContent = `Level ${level} charted. Align your compass and set sail!`;
+        playClickTone(660);
+        nav.goTo("screen-gameplay");
+      });
+    });
+
+    // Pause & Victory screens
+    document.getElementById("pause-btn").addEventListener("click", () => {
+      playClickTone(480);
+      nav.goTo("screen-pause");
+    });
+
+    document.getElementById("resume-btn").addEventListener("click", () => {
+      playClickTone(620);
+      nav.goBack();
+    });
+
+    document.getElementById("pause-levels-btn").addEventListener("click", () => {
+      playClickTone(500);
+      nav.goTo("screen-levels");
+    });
+
+    document.getElementById("demo-victory-btn").addEventListener("click", () => {
+      playClickTone(760);
+      nav.goTo("screen-victory");
+    });
+
+    document.getElementById("victory-replay-btn").addEventListener("click", () => {
+      updateHud(levelIndicator, challengeIndicator, currentLevel);
+      playClickTone(660);
+      nav.goTo("screen-gameplay");
+    });
+
+    document.getElementById("victory-levels-btn").addEventListener("click", () => {
+      playClickTone(520);
+      nav.goTo("screen-levels");
+    });
+
+    // Settings modal close
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playClickTone(400);
+        document.getElementById(btn.getAttribute("data-close-modal")).classList.add("hidden");
+      });
+    });
+
+    // Sound & Animation toggles
     soundToggleBtn.addEventListener("click", () => {
       setSoundState(!soundEnabled, soundToggleBtn, soundCheckbox);
       if (soundEnabled) playClickTone(580);
@@ -114,17 +167,16 @@
       playClickTone(500);
     });
 
-    // Compass & Voyage Controls
-    rotateBtn.addEventListener("click", () => {
+    // Compass & Voyage controls
+    document.getElementById("rotate-compass-btn").addEventListener("click", () => {
       currentBearing = (currentBearing + 45) % 360;
       updateCompass(needleEl, bearingEl, currentBearing);
       statusMessage.textContent = `Compass aligned to ${String(currentBearing).padStart(3, "0")}°.`;
       playClickTone(540);
     });
 
-    startBtn.addEventListener("click", () => {
-      statusMessage.textContent =
-        "Anchors aweigh! Nautical charts and compass are ready for Level 1.";
+    document.getElementById("start-voyage-btn").addEventListener("click", () => {
+      statusMessage.textContent = `Anchors aweigh on Level ${currentLevel}!`;
       playClickTone(680);
     });
   }

@@ -6,6 +6,7 @@
   <title>Compass Abacus — Nautical Adventure</title>
   <link rel="stylesheet" href="css/style.css" />
   <script defer src="js/config.js"></script>
+  <script defer src="js/navigation.js"></script>
   <script defer src="js/main.js"></script>
 </head>
 <body>
@@ -28,166 +29,222 @@
     </div>
   </header>
 
-  <!-- Phase 3: Home Screen -->
-  <section id="home-screen" class="home-screen" aria-labelledby="home-title">
-    <div class="home-card">
-      <div class="home-compass-wrap" aria-hidden="true">
-        <div class="compass-rose home-compass">
-          <span class="cardinal north">N</span>
-          <span class="cardinal east">E</span>
-          <span class="cardinal south">S</span>
-          <span class="cardinal west">W</span>
-          <div class="compass-ring"></div>
-          <div class="compass-needle animated-needle">
-            <span class="needle-north"></span>
-            <span class="needle-south"></span>
-            <span class="needle-cap"></span>
-          </div>
-        </div>
-      </div>
-
-      <p class="home-kicker">Nautical Math &amp; Navigation</p>
-      <h2 id="home-title" class="home-title">COMPASS ABACUS</h2>
-      <p class="home-tagline">
-        Chart your course across 5 oceans, master the abacus beads, and conquer all 10 challenges.
-      </p>
-
-      <div class="home-actions">
-        <button type="button" id="home-play-btn" class="btn-primary btn-lg">
-          ▶ Play
-        </button>
-        <button type="button" id="home-instructions-btn" class="btn-secondary">
-          📜 Instructions
-        </button>
-        <button type="button" id="home-settings-btn" class="btn-secondary">
-          ⚙ Settings
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Game Command Deck -->
-  <main id="game-deck" class="deck hidden">
-    <div class="deck-toolbar">
-      <button type="button" id="back-home-btn" class="btn-secondary">
-        &larr; Home
-      </button>
-    </div>
-
-    <section class="nautical-grid" aria-label="Nautical Command Deck">
-      <!-- Ocean Map & Navigation Chart -->
-      <article class="chart-panel">
-        <div class="panel-header">
-          <h2>Ocean Map &amp; Navigation Chart</h2>
-          <span class="badge-teal">Chart N-01</span>
-        </div>
-
-        <div class="ocean-map" role="img" aria-label="Nautical ocean map with plotted sea route">
-          <div class="map-grid"></div>
-          <svg class="route-svg" viewBox="0 0 400 220" preserveAspectRatio="none">
-            <path
-              d="M 30 180 Q 110 120 185 135 T 360 45"
-              fill="none"
-              stroke="#d4a448"
-              stroke-width="3"
-              stroke-dasharray="7 6"
-            />
-            <circle cx="30" cy="180" r="6" fill="#f0cf85" />
-            <circle cx="185" cy="135" r="5" fill="#178596" stroke="#f5ebd6" stroke-width="2" />
-            <circle cx="360" cy="45" r="7" fill="#d4a448" stroke="#f5ebd6" stroke-width="2" />
-          </svg>
-          <span class="map-label start-port">Harbor of Dawn</span>
-          <span class="map-label mid-reef">Teal Shoals</span>
-          <span class="map-label end-port">Crown Island</span>
-        </div>
-
-        <div class="chart-coords">
-          <span><strong>Lat:</strong> 14&deg; 32&prime; N</span>
-          <span><strong>Lon:</strong> 61&deg; 05&prime; W</span>
-          <span><strong>Bearing:</strong> <span id="bearing-readout">045&deg;</span></span>
-        </div>
-      </article>
-
-      <!-- Compass Needle & Controls -->
-      <article class="compass-panel">
-        <div class="panel-header">
-          <h2>Navigator's Compass</h2>
-          <span class="badge-gold">True North</span>
-        </div>
-
-        <div class="compass-rose" aria-label="Compass with rotating needle">
-          <span class="cardinal north">N</span>
-          <span class="cardinal east">E</span>
-          <span class="cardinal south">S</span>
-          <span class="cardinal west">W</span>
-          <div class="compass-ring"></div>
-          <div class="compass-needle" id="compass-needle">
-            <span class="needle-north"></span>
-            <span class="needle-south"></span>
-            <span class="needle-cap"></span>
+  <main class="screen-stage">
+    <!-- 1. Home Screen -->
+    <section id="screen-home" class="screen screen-active" aria-labelledby="home-title">
+      <div class="home-card">
+        <div class="home-compass-wrap" aria-hidden="true">
+          <div class="compass-rose home-compass">
+            <span class="cardinal north">N</span>
+            <span class="cardinal east">E</span>
+            <span class="cardinal south">S</span>
+            <span class="cardinal west">W</span>
+            <div class="compass-ring"></div>
+            <div class="compass-needle animated-needle">
+              <span class="needle-north"></span>
+              <span class="needle-south"></span>
+              <span class="needle-cap"></span>
+            </div>
           </div>
         </div>
 
-        <p id="status-message" class="status-text">
-          Set your bearing and study the abacus instructions before sailing.
+        <p class="home-kicker">Nautical Math &amp; Navigation</p>
+        <h2 id="home-title" class="home-title">COMPASS ABACUS</h2>
+        <p class="home-tagline">
+          Chart your course across 5 oceans, master the abacus beads, and conquer all 10 challenges.
         </p>
 
-        <div class="actions">
-          <button type="button" id="rotate-compass-btn" class="btn-secondary">
-            Rotate Needle
+        <div class="home-actions">
+          <button type="button" id="home-play-btn" class="btn-primary btn-lg">
+            ▶ Play
           </button>
-          <button type="button" id="start-voyage-btn" class="btn-primary">
-            Set Sail
+          <button type="button" id="home-instructions-btn" class="btn-secondary">
+            📜 Instructions
+          </button>
+          <button type="button" id="home-settings-btn" class="btn-secondary">
+            ⚙ Settings
           </button>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <!-- Abacus Instructions -->
-      <article class="instruction-panel">
+    <!-- 2. Instructions Screen -->
+    <section id="screen-instructions" class="screen" aria-labelledby="inst-screen-title">
+      <div class="screen-toolbar">
+        <button type="button" class="btn-secondary" data-nav-back>&larr; Back</button>
+        <button type="button" class="btn-secondary" data-nav-home>🏠 Home</button>
+      </div>
+      <div class="center-card">
         <div class="panel-header">
-          <h2>Abacus Instructions</h2>
-          <span class="badge-cream">Captain's Guide</span>
+          <h2 id="inst-screen-title">Captain's Abacus &amp; Navigation Guide</h2>
+          <span class="badge-cream">5 Levels &bull; 10 Challenges</span>
         </div>
         <ol class="instruction-list">
-          <li>
-            <strong>Read the Target Bearing:</strong> Check the Navigation Chart for the required
-            course value.
-          </li>
-          <li>
-            <strong>Slide the Upper Beads (Heaven):</strong> Each upper bead represents
-            <strong>5</strong> units when moved toward the center bar.
-          </li>
-          <li>
-            <strong>Slide the Lower Beads (Earth):</strong> Each lower bead represents
-            <strong>1</strong> unit when moved toward the center bar.
-          </li>
-          <li>
-            <strong>Complete 2 Challenges per Level:</strong> Match all 10 bearings across 5
-            levels to reach Crown Island.
-          </li>
+          <li><strong>Select a Sea Level:</strong> Choose any unlocked ocean level (2 challenges per level).</li>
+          <li><strong>Upper Beads (Heaven):</strong> Each upper bead equals <strong>5</strong> units when moved toward the center bar.</li>
+          <li><strong>Lower Beads (Earth):</strong> Each lower bead equals <strong>1</strong> unit when moved toward the center bar.</li>
+          <li><strong>Align Compass &amp; Sail:</strong> Match the target bearing on the Navigation Chart to complete each challenge.</li>
         </ol>
-      </article>
+        <div class="actions">
+          <button type="button" id="inst-to-levels-btn" class="btn-primary">Choose Level &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Level Selection Screen -->
+    <section id="screen-levels" class="screen" aria-labelledby="levels-screen-title">
+      <div class="screen-toolbar">
+        <button type="button" class="btn-secondary" data-nav-back>&larr; Back</button>
+        <button type="button" class="btn-secondary" data-nav-home>🏠 Home</button>
+      </div>
+      <div class="center-card wide-card">
+        <div class="panel-header">
+          <h2 id="levels-screen-title">Select Your Voyage</h2>
+          <span class="badge-teal">5 Ocean Levels</span>
+        </div>
+        <div class="level-grid" id="level-grid">
+          <button type="button" class="level-card" data-level="1">
+            <span class="level-num">Level 1</span>
+            <strong>Harbor of Dawn</strong>
+            <small>2 Challenges</small>
+          </button>
+          <button type="button" class="level-card" data-level="2">
+            <span class="level-num">Level 2</span>
+            <strong>Teal Shoals</strong>
+            <small>2 Challenges</small>
+          </button>
+          <button type="button" class="level-card" data-level="3">
+            <span class="level-num">Level 3</span>
+            <strong>Coral Strait</strong>
+            <small>2 Challenges</small>
+          </button>
+          <button type="button" class="level-card" data-level="4">
+            <span class="level-num">Level 4</span>
+            <strong>Stormy Meridian</strong>
+            <small>2 Challenges</small>
+          </button>
+          <button type="button" class="level-card" data-level="5">
+            <span class="level-num">Level 5</span>
+            <strong>Crown Island</strong>
+            <small>2 Challenges</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Gameplay Screen -->
+    <section id="screen-gameplay" class="screen" aria-label="Gameplay Command Deck">
+      <div class="screen-toolbar">
+        <button type="button" class="btn-secondary" data-nav-back>&larr; Back</button>
+        <div class="toolbar-right">
+          <button type="button" id="pause-btn" class="btn-secondary">⏸ Pause</button>
+          <button type="button" id="demo-victory-btn" class="btn-primary">🏆 Complete Voyage</button>
+          <button type="button" class="btn-secondary" data-nav-home>🏠 Home</button>
+        </div>
+      </div>
+
+      <div class="nautical-grid">
+        <article class="chart-panel">
+          <div class="panel-header">
+            <h2>Ocean Map &amp; Navigation Chart</h2>
+            <span class="badge-teal">Chart N-01</span>
+          </div>
+          <div class="ocean-map" role="img" aria-label="Nautical ocean map with plotted sea route">
+            <div class="map-grid"></div>
+            <svg class="route-svg" viewBox="0 0 400 220" preserveAspectRatio="none">
+              <path
+                d="M 30 180 Q 110 120 185 135 T 360 45"
+                fill="none"
+                stroke="#d4a448"
+                stroke-width="3"
+                stroke-dasharray="7 6"
+              />
+              <circle cx="30" cy="180" r="6" fill="#f0cf85" />
+              <circle cx="185" cy="135" r="5" fill="#178596" stroke="#f5ebd6" stroke-width="2" />
+              <circle cx="360" cy="45" r="7" fill="#d4a448" stroke="#f5ebd6" stroke-width="2" />
+            </svg>
+            <span class="map-label start-port">Harbor of Dawn</span>
+            <span class="map-label mid-reef">Teal Shoals</span>
+            <span class="map-label end-port">Crown Island</span>
+          </div>
+          <div class="chart-coords">
+            <span><strong>Lat:</strong> 14&deg; 32&prime; N</span>
+            <span><strong>Lon:</strong> 61&deg; 05&prime; W</span>
+            <span><strong>Bearing:</strong> <span id="bearing-readout">045&deg;</span></span>
+          </div>
+        </article>
+
+        <article class="compass-panel">
+          <div class="panel-header">
+            <h2>Navigator's Compass</h2>
+            <span class="badge-gold">True North</span>
+          </div>
+          <div class="compass-rose" aria-label="Compass with rotating needle">
+            <span class="cardinal north">N</span>
+            <span class="cardinal east">E</span>
+            <span class="cardinal south">S</span>
+            <span class="cardinal west">W</span>
+            <div class="compass-ring"></div>
+            <div class="compass-needle" id="compass-needle">
+              <span class="needle-north"></span>
+              <span class="needle-south"></span>
+              <span class="needle-cap"></span>
+            </div>
+          </div>
+          <p id="status-message" class="status-text">
+            Set your bearing and study the abacus instructions before sailing.
+          </p>
+          <div class="actions">
+            <button type="button" id="rotate-compass-btn" class="btn-secondary">Rotate Needle</button>
+            <button type="button" id="start-voyage-btn" class="btn-primary">Set Sail</button>
+          </div>
+        </article>
+
+        <article class="instruction-panel">
+          <div class="panel-header">
+            <h2>Abacus Instructions</h2>
+            <span class="badge-cream">Captain's Guide</span>
+          </div>
+          <ol class="instruction-list">
+            <li><strong>Read the Target Bearing:</strong> Check the Navigation Chart for the required course value.</li>
+            <li><strong>Slide Upper Beads (Heaven):</strong> Each upper bead equals <strong>5</strong> units.</li>
+            <li><strong>Slide Lower Beads (Earth):</strong> Each lower bead equals <strong>1</strong> unit.</li>
+            <li><strong>Complete 2 Challenges per Level:</strong> Match all 10 bearings across 5 levels.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Pause Screen -->
+    <section id="screen-pause" class="screen" aria-labelledby="pause-title">
+      <div class="center-card">
+        <p class="home-kicker">Voyage Paused</p>
+        <h2 id="pause-title" class="home-title">Anchors Dropped</h2>
+        <p class="home-tagline">Take a breather, Navigator. Your current course is saved.</p>
+        <div class="home-actions">
+          <button type="button" id="resume-btn" class="btn-primary btn-lg">▶ Resume</button>
+          <button type="button" id="pause-levels-btn" class="btn-secondary">🗺 Level Select</button>
+          <button type="button" class="btn-secondary" data-nav-home>🏠 Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Victory Screen -->
+    <section id="screen-victory" class="screen" aria-labelledby="victory-title">
+      <div class="center-card">
+        <p class="home-kicker">Voyage Complete</p>
+        <h2 id="victory-title" class="home-title">🏆 Crown Island Reached!</h2>
+        <p class="home-tagline">
+          Congratulations, Navigator! You mastered the Compass Abacus across all 5 ocean levels.
+        </p>
+        <div class="home-actions">
+          <button type="button" id="victory-replay-btn" class="btn-primary btn-lg">↻ Play Again</button>
+          <button type="button" id="victory-levels-btn" class="btn-secondary">🗺 Level Select</button>
+          <button type="button" class="btn-secondary" data-nav-home>🏠 Home</button>
+        </div>
+      </div>
     </section>
   </main>
-
-  <!-- Instructions Modal -->
-  <div id="instructions-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-inst-title">
-    <div class="modal-card">
-      <div class="panel-header">
-        <h2 id="modal-inst-title">How to Play Compass Abacus</h2>
-        <button type="button" class="modal-close" data-close-modal="instructions-modal" aria-label="Close instructions">&times;</button>
-      </div>
-      <ol class="instruction-list">
-        <li><strong>Goal:</strong> Navigate 5 ocean levels by solving 2 abacus challenges per level (10 total).</li>
-        <li><strong>Upper Beads (Heaven):</strong> Worth <strong>5</strong> each when pushed toward the center beam.</li>
-        <li><strong>Lower Beads (Earth):</strong> Worth <strong>1</strong> each when pushed toward the center beam.</li>
-        <li><strong>Compass &amp; Chart:</strong> Align your compass bearing with the navigation chart to advance.</li>
-      </ol>
-      <div class="modal-footer">
-        <button type="button" class="btn-primary" data-close-modal="instructions-modal">Got It</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Settings Modal -->
   <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-set-title">
@@ -213,7 +270,7 @@
   </div>
 
   <footer class="footer">
-    <small>Compass Abacus &mdash; Phase 3: Home Screen</small>
+    <small>Compass Abacus &mdash; Phase 4: Screen Navigation</small>
   </footer>
 </body>
 </html>
