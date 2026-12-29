@@ -12,31 +12,14 @@
   const mathEngine = window.CompassMathEngine;
   const timerScore = window.CompassTimerScore;
   const pressureGauge = window.CompassPressureGauge;
+  const audio = window.CompassAudio;
   let currentBearing = 45;
   let currentLevel = 1;
   let currentChallengeIndex = 0;
   let activeChallenge = mathEngine.getChallenge(1, 0);
-  let soundEnabled = true;
 
   function playClickTone(freq) {
-    if (!soundEnabled) return;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    try {
-      const ctx = new AudioCtx();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = freq || 520;
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.12);
-    } catch (_) {
-      // Ignore audio context restrictions
-    }
+    audio.playClick(freq);
   }
 
   function updateCompass(needleEl, bearingEl, degrees) {
@@ -45,7 +28,7 @@
   }
 
   function setSoundState(enabled, toggleBtn, checkbox) {
-    soundEnabled = enabled;
+    audio.setEnabled(enabled);
     toggleBtn.textContent = enabled ? "🔊 Sound: ON" : "🔇 Sound: OFF";
     toggleBtn.setAttribute("aria-pressed", String(enabled));
     if (checkbox) checkbox.checked = enabled;
@@ -252,6 +235,13 @@
       nav.goBack();
     });
 
+    document.getElementById("pause-restart-btn").addEventListener("click", () => {
+      pressureGauge.reset(pressureFillEl, pressureLabelEl, pressureCardEl);
+      loadChallenge(currentLevel, 0);
+      playClickTone(600);
+      nav.goTo("screen-gameplay");
+    });
+
     document.getElementById("pause-levels-btn").addEventListener("click", () => {
       timerScore.stop();
       playClickTone(500);
@@ -284,15 +274,32 @@
       });
     });
 
-    // Sound & Animation toggles
+    // Sound, Fullscreen & Animation toggles
     soundToggleBtn.addEventListener("click", () => {
-      setSoundState(!soundEnabled, soundToggleBtn, soundCheckbox);
-      if (soundEnabled) playClickTone(580);
+      setSoundState(!audio.isEnabled(), soundToggleBtn, soundCheckbox);
+      if (audio.isEnabled()) {
+        audio.startAmbience();
+        playClickTone(580);
+      }
+    });
+
+    const fullscreenBtn = document.getElementById("fullscreen-btn");
+    fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+        fullscreenBtn.textContent = "⛶ Exit Fullscreen";
+        fullscreenBtn.setAttribute("aria-pressed", "true");
+      } else {
+        document.exitFullscreen().catch(() => {});
+        fullscreenBtn.textContent = "⛶ Fullscreen";
+        fullscreenBtn.setAttribute("aria-pressed", "false");
+      }
+      playClickTone(520);
     });
 
     soundCheckbox.addEventListener("change", () => {
       setSoundState(soundCheckbox.checked, soundToggleBtn, soundCheckbox);
-      if (soundEnabled) playClickTone(580);
+      if (audio.isEnabled()) playClickTone(580);
     });
 
     animCheckbox.addEventListener("change", () => {
