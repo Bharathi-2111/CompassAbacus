@@ -152,10 +152,23 @@ window.CompassAbacus = (function () {
       if (onChange) onChange(0);
     }
 
+    function setValue(num) {
+      const clamped = Math.max(0, Math.min(9999, Math.floor(Number(num) || 0)));
+      let remaining = clamped;
+      COLUMNS.forEach((colMeta, idx) => {
+        const digit = Math.floor(remaining / colMeta.multiplier);
+        remaining %= colMeta.multiplier;
+        state[idx].heaven = digit >= 5;
+        state[idx].earth = digit % 5;
+      });
+      render();
+    }
+
     render();
 
     return {
       reset,
+      setValue,
       getValue: getTotalValue
     };
   }

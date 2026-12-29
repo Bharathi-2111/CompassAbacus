@@ -83,13 +83,21 @@
     const abacusTotalEl = document.getElementById("abacus-total");
     const mathPromptEl = document.getElementById("math-prompt");
     const mathFeedbackEl = document.getElementById("math-feedback");
+    const challengeTitleEl = document.getElementById("challenge-title");
+    const challengeInstEl = document.getElementById("challenge-instruction");
+    const nextChallengeBtn = document.getElementById("next-challenge-btn");
 
     function loadChallenge(levelId, challengeIdx) {
       currentChallengeIndex = challengeIdx;
       activeChallenge = mathEngine.getChallenge(levelId, challengeIdx);
+      challengeIndicator.textContent = `Challenge ${activeChallenge.id} / ${config.totalChallenges}`;
+      challengeTitleEl.textContent = `${activeChallenge.title} (${activeChallenge.difficulty})`;
+      challengeInstEl.textContent = activeChallenge.instruction;
       mathPromptEl.textContent = `${activeChallenge.prompt} = ?`;
-      mathFeedbackEl.textContent = "Slide beads to match the answer";
+      mathFeedbackEl.textContent = `Starting at ${activeChallenge.startingValue} — slide beads to ${activeChallenge.prompt}`;
       mathFeedbackEl.classList.remove("correct");
+      nextChallengeBtn.classList.add("hidden");
+      abacus.setValue(activeChallenge.startingValue);
     }
 
     const abacus = abacusModule.create(abacusBoardEl, abacusTotalEl, (val) => {
@@ -97,11 +105,29 @@
       if (result.isCorrect) {
         mathFeedbackEl.textContent = `✅ Correct! ${activeChallenge.prompt} = ${result.expectedValue}`;
         mathFeedbackEl.classList.add("correct");
+        nextChallengeBtn.classList.remove("hidden");
         playClickTone(740);
       } else {
         mathFeedbackEl.textContent = `Current: ${result.abacusValue} — keep sliding!`;
         mathFeedbackEl.classList.remove("correct");
+        nextChallengeBtn.classList.add("hidden");
         playClickTone(520);
+      }
+    });
+
+    document.getElementById("abacus-reset-btn").addEventListener("click", () => {
+      abacus.setValue(activeChallenge.startingValue);
+      playClickTone(420);
+    });
+
+    nextChallengeBtn.addEventListener("click", () => {
+      playClickTone(680);
+      if (currentChallengeIndex === 0) {
+        loadChallenge(currentLevel, 1);
+      } else {
+        levels.completeLevel(currentLevel, 3);
+        refreshLevelGrid();
+        nav.goTo("screen-victory");
       }
     });
 

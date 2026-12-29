@@ -1,47 +1,137 @@
 /**
- * Compass Abacus — Mathematical Engine
- * Generates addition, subtraction, and multi-column calculations,
- * and validates abacus bead values automatically.
+ * Compass Abacus — Mathematical Engine & 10 Puzzle Challenges
+ * 5 Levels x 2 Challenges = 10 unique nautical puzzles with starting values,
+ * target calculations, instructions, answers, and difficulty progression.
  */
 window.CompassMathEngine = (function () {
   "use strict";
 
   const LEVEL_CHALLENGES = {
     1: [
-      { a: 4, op: "+", b: 3, prompt: "4 + 3" },
-      { a: 9, op: "-", b: 4, prompt: "9 - 4" }
+      {
+        id: 1,
+        title: "Harbor Departure",
+        difficulty: "Calm",
+        instruction: "Start at 2 knots and add 5 knots for a fair tailwind.",
+        startingValue: 2,
+        op: "+",
+        operand: 5,
+        prompt: "2 + 5",
+        expected: 7
+      },
+      {
+        id: 2,
+        title: "Harbor Buoy",
+        difficulty: "Calm",
+        instruction: "Start at 9 fathoms and subtract 4 fathoms as you clear the reef.",
+        startingValue: 9,
+        op: "-",
+        operand: 4,
+        prompt: "9 - 4",
+        expected: 5
+      }
     ],
     2: [
-      { a: 12, op: "+", b: 15, prompt: "12 + 15" },
-      { a: 28, op: "-", b: 13, prompt: "28 - 13" }
+      {
+        id: 3,
+        title: "Teal Current",
+        difficulty: "Breezy",
+        instruction: "Your log reads 12 leagues. Add 15 leagues to reach Teal Shoals.",
+        startingValue: 12,
+        op: "+",
+        operand: 15,
+        prompt: "12 + 15",
+        expected: 27
+      },
+      {
+        id: 4,
+        title: "Shoal Drift",
+        difficulty: "Breezy",
+        instruction: "Start at 28° bearing and subtract 13° to avoid the sandbar.",
+        startingValue: 28,
+        op: "-",
+        operand: 13,
+        prompt: "28 - 13",
+        expected: 15
+      }
     ],
     3: [
-      { a: 46, op: "+", b: 37, prompt: "46 + 37" },
-      { a: 94, op: "-", b: 58, prompt: "94 - 58" }
+      {
+        id: 5,
+        title: "Coral Passage",
+        difficulty: "Moderate",
+        instruction: "Begin at 46 miles and add 37 miles across the Coral Strait.",
+        startingValue: 46,
+        op: "+",
+        operand: 37,
+        prompt: "46 + 37",
+        expected: 83
+      },
+      {
+        id: 6,
+        title: "Tide Shift",
+        difficulty: "Moderate",
+        instruction: "Start at 94° heading and subtract 58° to catch the trade wind.",
+        startingValue: 94,
+        op: "-",
+        operand: 58,
+        prompt: "94 - 58",
+        expected: 36
+      }
     ],
     4: [
-      { a: 125, op: "+", b: 234, prompt: "125 + 234" },
-      { a: 460, op: "-", b: 135, prompt: "460 - 135" }
+      {
+        id: 7,
+        title: "Meridian Surge",
+        difficulty: "Rough",
+        instruction: "Set 125 nautical miles on the abacus, then add 234 miles.",
+        startingValue: 125,
+        op: "+",
+        operand: 234,
+        prompt: "125 + 234",
+        expected: 359
+      },
+      {
+        id: 8,
+        title: "Storm Correction",
+        difficulty: "Rough",
+        instruction: "Start at 460° total arc and subtract 135° to steady the helm.",
+        startingValue: 460,
+        op: "-",
+        operand: 135,
+        prompt: "460 - 135",
+        expected: 325
+      }
     ],
     5: [
-      { a: 1240, op: "+", b: 355, prompt: "1240 + 355" },
-      { a: 2485, op: "-", b: 1130, prompt: "2485 - 1130" }
+      {
+        id: 9,
+        title: "Crown Approach",
+        difficulty: "Master",
+        instruction: "Begin at 1,240 paces and add 355 paces toward Crown Island.",
+        startingValue: 1240,
+        op: "+",
+        operand: 355,
+        prompt: "1240 + 355",
+        expected: 1595
+      },
+      {
+        id: 10,
+        title: "Final Harbor",
+        difficulty: "Master",
+        instruction: "Start at 2,485 fathoms and subtract 1,130 fathoms to drop anchor!",
+        startingValue: 2485,
+        op: "-",
+        operand: 1130,
+        prompt: "2485 - 1130",
+        expected: 1355
+      }
     ]
   };
 
-  function calculate(a, op, b) {
-    if (op === "+") return a + b;
-    if (op === "-") return a - b;
-    return 0;
-  }
-
   function getChallenge(levelId, challengeIndex) {
     const list = LEVEL_CHALLENGES[levelId] || LEVEL_CHALLENGES[1];
-    const item = list[challengeIndex] || list[0];
-    return {
-      ...item,
-      expected: calculate(item.a, item.op, item.b)
-    };
+    return list[challengeIndex] || list[0];
   }
 
   function validate(abacusValue, expectedValue) {
@@ -53,7 +143,6 @@ window.CompassMathEngine = (function () {
   }
 
   return {
-    calculate,
     getChallenge,
     validate
   };

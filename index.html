@@ -222,12 +222,17 @@
             <span class="badge-gold">Value: <strong id="abacus-total">0</strong></span>
           </div>
           <div class="math-challenge-bar" aria-live="polite">
-            <span>Course Calculation: <strong id="math-prompt">4 + 3 = ?</strong></span>
+            <div>
+              <strong id="challenge-title">Harbor Departure</strong>
+              <p id="challenge-instruction" class="subtitle">Start at 2 knots and add 5 knots.</p>
+              <span>Target: <strong id="math-prompt">2 + 5 = ?</strong></span>
+            </div>
             <span id="math-feedback" class="math-feedback">Slide beads to match the answer</span>
           </div>
           <div id="abacus-board" class="abacus-board" aria-label="Interactive 4-column nautical abacus"></div>
           <div class="actions">
-            <button type="button" id="abacus-reset-btn" class="btn-secondary">Reset Beads</button>
+            <button type="button" id="abacus-reset-btn" class="btn-secondary">Reset to Start</button>
+            <button type="button" id="next-challenge-btn" class="btn-primary hidden">Next Challenge &rarr;</button>
           </div>
         </article>
       </div>
