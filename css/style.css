@@ -783,3 +783,63 @@ body {
   color: rgba(245, 235, 214, 0.7);
   border-top: 1px solid rgba(212, 164, 72, 0.25);
 }
+
+/* Phase 18: Responsive Optimization (Tablet & Mobile) */
+@media (max-width: 900px) {
+  .top-bar {
+    padding: 0.85rem 1.25rem;
+  }
+
+  .screen-stage {
+    padding: 1.1rem 0.9rem;
+  }
+
+  .nautical-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-title {
+    font-size: 1.65rem;
+  }
+
+  .home-card,
+  .center-card {
+    padding: 1.35rem 1rem;
+  }
+
+  .hud {
+    gap: 0.45rem;
+  }
+
+  .hud-pill,
+  .hud-btn {
+    font-size: 0.76rem;
+    padding: 0.28rem 0.65rem;
+  }
+
+  .abacus-board {
+    gap: 0.4rem;
+    padding: 0.9rem 0.5rem;
+  }
+
+  .bead {
+    width: 34px;
+    height: 18px;
+  }
+
+  .ocean-map {
+    height: 170px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
