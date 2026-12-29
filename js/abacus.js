@@ -1,7 +1,7 @@
 /**
- * Compass Abacus — Interactive Nautical Abacus
- * 4-column Soroban-style abacus (Thousands, Hundreds, Tens, Ones)
- * with Heaven (5) and Earth (1) beads, horizontal reckoning bar, and live readouts.
+ * Compass Abacus — Interactive Nautical Abacus (Phase 7: Draggable Beads)
+ * 4-column Soroban-style abacus with click AND mouse/pointer drag interactions,
+ * smooth sliding along rods, and automatic column/total value updates.
  */
 window.CompassAbacus = (function () {
   "use strict";
@@ -13,6 +13,9 @@ window.CompassAbacus = (function () {
     { label: "1s", multiplier: 1 }
   ];
 
+  const DRAG_THRESHOLD_PX = 4;
+  const MAX_SLIDE_PX = 16;
+
   function create(containerEl, totalEl, onChange) {
     const state = COLUMNS.map(() => ({ heaven: false, earth: 0 }));
 
@@ -22,6 +25,57 @@ window.CompassAbacus = (function () {
 
     function getTotalValue() {
       return state.reduce((sum, col, idx) => sum + getColumnValue(col) * COLUMNS[idx].multiplier, 0);
+    }
+
+    function attachDragBehavior(beadEl, isHeaven, isActive, onToggle) {
+      beadEl.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        beadEl.setPointerCapture(e.pointerId);
+        const startY = e.clientY;
+        let moved = false;
+
+        beadEl.classList.add("dragging");
+
+        function onPointerMove(moveEvent) {
+          const dy = moveEvent.clientY - startY;
+          if (Math.abs(dy) > DRAG_THRESHOLD_PX) {
+            moved = true;
+          }
+
+          // Heaven bead slides down (+Y) to activate, up (-Y) to deactivate
+          // Earth bead slides up (-Y) to activate, down (+Y) to deactivate
+          const baseOffset = isActive ? (isHeaven ? MAX_SLIDE_PX : -MAX_SLIDE_PX) : 0;
+          const clamped = isHeaven
+            ? Math.max(0, Math.min(MAX_SLIDE_PX, baseOffset + dy))
+            : Math.min(0, Math.max(-MAX_SLIDE_PX, baseOffset + dy));
+
+          beadEl.style.transform = `translateY(${clamped}px)`;
+        }
+
+        function onPointerUp(upEvent) {
+          beadEl.classList.remove("dragging");
+          beadEl.style.transform = "";
+          beadEl.removeEventListener("pointermove", onPointerMove);
+          beadEl.removeEventListener("pointerup", onPointerUp);
+          beadEl.removeEventListener("pointercancel", onPointerUp);
+
+          const dy = upEvent.clientY - startY;
+          if (!moved) {
+            onToggle();
+            return;
+          }
+
+          const shouldActivate = isHeaven ? dy > 6 : dy < -6;
+          const shouldDeactivate = isHeaven ? dy < -6 : dy > 6;
+          if ((shouldActivate && !isActive) || (shouldDeactivate && isActive)) {
+            onToggle();
+          }
+        }
+
+        beadEl.addEventListener("pointermove", onPointerMove);
+        beadEl.addEventListener("pointerup", onPointerUp);
+        beadEl.addEventListener("pointercancel", onPointerUp);
+      });
     }
 
     function render() {
@@ -39,7 +93,7 @@ window.CompassAbacus = (function () {
         hBead.type = "button";
         hBead.className = `bead bead-heaven ${colState.heaven ? "active" : ""}`;
         hBead.setAttribute("aria-label", `${colMeta.label} Heaven bead (5)`);
-        hBead.addEventListener("click", () => {
+        attachDragBehavior(hBead, true, colState.heaven, () => {
           colState.heaven = !colState.heaven;
           render();
           if (onChange) onChange(getTotalValue());
@@ -59,7 +113,7 @@ window.CompassAbacus = (function () {
           const isActive = i <= colState.earth;
           eBead.className = `bead bead-earth ${isActive ? "active" : ""}`;
           eBead.setAttribute("aria-label", `${colMeta.label} Earth bead ${i}`);
-          eBead.addEventListener("click", () => {
+          attachDragBehavior(eBead, false, isActive, () => {
             colState.earth = colState.earth === i ? i - 1 : i;
             render();
             if (onChange) onChange(getTotalValue());

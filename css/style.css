@@ -662,7 +662,9 @@ body {
 }
 
 .bead {
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
   width: 44px;
   height: 22px;
   border-radius: 999px;
@@ -670,6 +672,11 @@ body {
   background: radial-gradient(circle at 30% 30%, var(--cream-soft), var(--gold-rich));
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
   transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.bead.dragging {
+  cursor: grabbing;
+  transition: none;
 }
 
 .bead:hover {
