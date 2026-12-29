@@ -90,23 +90,27 @@ window.CompassMathEngine = (function () {
         id: 7,
         title: "Meridian Surge",
         difficulty: "Rough",
-        instruction: "Set 125 nautical miles on the abacus, then add 234 miles.",
+        instruction: "Set 125° bearing, add 234° eastbound, then subtract 45° wind drift.",
+        hint: "125 + 234 = 359, then 359 - 45 = 314° (NW). Set 100s=3, 10s=1, 1s=4.",
         startingValue: 125,
-        op: "+",
-        operand: 234,
-        prompt: "125 + 234",
-        expected: 359
+        op: "+/-",
+        operand: "234 - 45",
+        prompt: "125 + 234 - 45",
+        expected: 314,
+        targetBearing: 314
       },
       {
         id: 8,
         title: "Storm Correction",
-        difficulty: "Rough",
-        instruction: "Start at 460° total arc and subtract 135° to steady the helm.",
+        difficulty: "Rough+",
+        instruction: "Start at 460° arc, subtract 135° storm push, then add 25° rudder trim.",
+        hint: "460 - 135 = 325, then 325 + 25 = 350° (NNW). Set 100s=3, 10s=5, 1s=0.",
         startingValue: 460,
-        op: "-",
-        operand: 135,
-        prompt: "460 - 135",
-        expected: 325
+        op: "-/+",
+        operand: "135 + 25",
+        prompt: "460 - 135 + 25",
+        expected: 350,
+        targetBearing: 350
       }
     ],
     5: [

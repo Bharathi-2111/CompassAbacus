@@ -106,6 +106,11 @@
         mathFeedbackEl.textContent = `✅ Correct! ${activeChallenge.prompt} = ${result.expectedValue}`;
         mathFeedbackEl.classList.add("correct");
         nextChallengeBtn.classList.remove("hidden");
+        if (typeof activeChallenge.targetBearing === "number") {
+          currentBearing = activeChallenge.targetBearing % 360;
+          updateCompass(needleEl, bearingEl, currentBearing);
+          statusMessage.textContent = `Compass locked to ${String(currentBearing).padStart(3, "0")}°!`;
+        }
         playClickTone(740);
       } else {
         mathFeedbackEl.textContent = `Current: ${result.abacusValue} — keep sliding!`;
