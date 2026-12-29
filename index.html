@@ -8,6 +8,7 @@
   <script defer src="js/config.js"></script>
   <script defer src="js/navigation.js"></script>
   <script defer src="js/levels.js"></script>
+  <script defer src="js/abacus.js"></script>
   <script defer src="js/main.js"></script>
 </head>
 <body>
@@ -212,6 +213,17 @@
             <li><strong>Slide Lower Beads (Earth):</strong> Each lower bead equals <strong>1</strong> unit.</li>
             <li><strong>Complete 2 Challenges per Level:</strong> Match all 10 bearings across 5 levels.</li>
           </ol>
+        </article>
+
+        <article class="abacus-panel">
+          <div class="panel-header">
+            <h2>Nautical Compass Abacus</h2>
+            <span class="badge-gold">Value: <strong id="abacus-total">0</strong></span>
+          </div>
+          <div id="abacus-board" class="abacus-board" aria-label="Interactive 4-column nautical abacus"></div>
+          <div class="actions">
+            <button type="button" id="abacus-reset-btn" class="btn-secondary">Reset Beads</button>
+          </div>
         </article>
       </div>
     </section>

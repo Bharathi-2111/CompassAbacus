@@ -8,6 +8,7 @@
   const config = window.CompassAbacusConfig;
   const nav = window.CompassNavigation;
   const levels = window.CompassLevels;
+  const abacusModule = window.CompassAbacus;
   let currentBearing = 45;
   let currentLevel = 1;
   let soundEnabled = true;
@@ -72,6 +73,17 @@
         nav.goTo("screen-gameplay");
       });
     }
+
+    const abacusBoardEl = document.getElementById("abacus-board");
+    const abacusTotalEl = document.getElementById("abacus-total");
+    const abacus = abacusModule.create(abacusBoardEl, abacusTotalEl, () => {
+      playClickTone(560);
+    });
+
+    document.getElementById("abacus-reset-btn").addEventListener("click", () => {
+      abacus.reset();
+      playClickTone(420);
+    });
 
     updateHud(levelIndicator, challengeIndicator, 1);
     updateCompass(needleEl, bearingEl, currentBearing);
